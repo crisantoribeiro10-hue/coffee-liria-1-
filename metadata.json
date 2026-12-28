@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Stone",
+  "description": "Independent architectural and interior design studio in Zurich and Lisbon specializing in timber pavilions, civic libraries, coastal residences, and adaptive reuse.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

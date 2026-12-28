@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --cream: 40 45% 95%;
+  --cream-deep: 36 36% 89%;
+  --paper: 42 50% 97%;
+  --espresso: 22 35% 13%;
+  --espresso-soft: 22 24% 28%;
+  --crema: 43 44% 52%;
+  --gold-soft: 44 45% 74%;
+  --sage: 108 14% 56%;
+  --sage-deep: 110 16% 32%;
+  --muted: 24 10% 38%;
+  --line: 32 22% 80%;
+  --night: 28 24% 8%;
+}
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: hsl(var(--cream));
+    color: hsl(var(--espresso));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: hsl(var(--cream));
+    color: hsl(var(--espresso));
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--crema));
+    outline-offset: 2px;
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+.night {
+  background: radial-gradient(120% 90% at 80% 0%, #3d311d 0%, hsl(var(--night)) 62%);
+  color: hsl(var(--cream));
+}
+
+.jazz-tile {
+  background: linear-gradient(155deg, #272017, #14110d);
+}
+
+.link-u {
+  position: relative;
+}
+
+.link-u::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-u:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: coffee-marquee 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes coffee-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
